@@ -1,0 +1,71 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Analysis Results</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f4f6f8;
+        padding: 40px;
+        color: #2c3e50;
+      }
+      h1 {
+        text-align: center;
+      }
+      .branch-card {
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        padding: 20px 30px;
+        margin-bottom: 25px;
+      }
+      .branch-card h3 {
+        border-bottom: 2px solid #2c7be5;
+        padding-bottom: 8px;
+      }
+      .bucket {
+        margin: 10px 0;
+      }
+      .bucket-label {
+        font-weight: bold;
+      }
+      .full-pass .bucket-label {
+        color: #2e7d32;
+      }
+      .fail .bucket-label {
+        color: #c62828;
+      }
+      .students {
+        font-size: 14px;
+        color: #555;
+        margin-top: 4px;
+      }
+      .back-link {
+        display: block;
+        text-align: center;
+        margin-top: 30px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>📊 Analysis Results</h1>
+
+    {% for branch, buckets in results.items() %}
+    <div class="branch-card">
+      <h3>{{ branch }} ({{ buckets.total }} students)</h3>
+      {% for fail_count, reg_list in buckets.data.items() %}
+      <div class="bucket {{ 'full-pass' if fail_count == 0 else 'fail' }}">
+        <span class="bucket-label">
+          {% if fail_count == 0 %}Full Pass{% else %}{{ fail_count }} Fail(s){%
+          endif %}
+        </span>
+        : {{ reg_list|length }} students
+        <div class="students">{{ reg_list|join(', ') }}</div>
+      </div>
+      {% endfor %}
+    </div>
+    {% endfor %}
+
+    <a class="back-link" href="/">⬅ Analyze another file</a>
+  </body>
+</html>
